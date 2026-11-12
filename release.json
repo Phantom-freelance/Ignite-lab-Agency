@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "release": "foundation-v1-dev",
+  "release": "auth-tenant-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "foundation-v1",
+  "api_contract": "session-task-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": null,
+  "schema_release": "0002_identity_and_scoped_api.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87"
 }

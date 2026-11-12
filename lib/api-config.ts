@@ -1,3 +1,3 @@
-import { apiOrigin } from './api-origin.mjs';
-export const API_ORIGIN = apiOrigin(process.env.NEXT_PUBLIC_API_URL, process.env.NODE_ENV === 'production');
-export const API_BASE_URL = `${API_ORIGIN}/api`;
+// Browser requests stay on this frontend origin. Only the server proxy knows the API host.
+export const API_ORIGIN = '';
+export const API_BASE_URL = '/api';

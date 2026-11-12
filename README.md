@@ -1,38 +1,9 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jobnme frontend
 
-## Getting Started
+Use Node 22.23.5/npm 10.9.9: `npm ci`, then `npm run check`. Type checks regenerate Next route types before TypeScript; build errors are not suppressed.
 
-First, run the development server:
+Set server-only `CORE_API_ORIGIN` to the core API origin (local `http://localhost:5000`; production HTTPS). Existing `NEXT_PUBLIC_API_URL` is a build-validation/fallback origin, with no `/api` suffix or credentials. Production builds require it to be HTTPS. Browser requests use only same-origin `/api`; the server proxy forwards the HttpOnly session cookies. No localStorage token or role authorizes a request.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The staff/portal workspace uses `session-task-v1`: managed login/recovery/MFA, scoped requests and detail, owner/VA manual intake/notes, owner member roles. See the sibling Task Manager repository's API contract and `TaskManager-BE/docs/AUTHENTICATION.md` for setup/limitations. No public role grants or completed invitations feature exist. Staff sessions require MFA; hosted Auth/email/cookie verification is still pending.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# BBR_Agency
-# BBR_Agency
+Only the Task Manager core is the backend. Legacy billing APIs and payment claims do not establish settlement; billing is unavailable until the finance workflow is implemented. Other legacy dashboard workflows are unavailable. Public website forms and business integrations still have separate unfinished tickets; this checkpoint is not launch-ready. Do not activate archived n8n flows with staff credentials.

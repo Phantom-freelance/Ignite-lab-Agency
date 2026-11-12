@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Work_Sans } from "next/font/google";
 import "./globals.css";
+import { CoreAuthProvider } from "@/context/core-auth";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -29,7 +30,7 @@ export default function RootLayout({
         className={`${poppins.variable} ${workSans.variable} antialiased`}
         suppressHydrationWarning={true}
       >
-        {children}
+        <CoreAuthProvider loginPath="/auth/signin">{children}</CoreAuthProvider>
       </body>
     </html>
   );
