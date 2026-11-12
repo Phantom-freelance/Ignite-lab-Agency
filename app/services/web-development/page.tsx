@@ -54,7 +54,7 @@ export default function WebDevelopment() {
                   Get a Quote
                 </button>
               </Link>
-              <Link href="/auth/signup">
+              <Link href="/hire-us">
                 <button className="w-full mt-4 border-2 border-yellow-400 text-yellow-400 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 hover:text-black transition-all active:scale-95">
                   Join as Freelancer
                 </button>

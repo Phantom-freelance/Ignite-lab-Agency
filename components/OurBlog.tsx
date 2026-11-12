@@ -18,7 +18,7 @@ const OurBlog = () => {
                 Start your project
               </button>
             </Link>
-            <Link href="/auth/signup">
+            <Link href="/hire-us">
               <button className="cursor-pointer px-8 py-3 rounded-full bg-yellow-400 text-black font-medium hover:bg-white transition-all active:scale-95">
                 Apply as a freelancer
               </button>

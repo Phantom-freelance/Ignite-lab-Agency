@@ -1,22 +1,9 @@
 "use client"
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 const Footer = () => {
-  const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setIsSubscribed(true);
-    setTimeout(() => {
-      setIsSubscribed(false);
-      setEmail('');
-    }, 3000);
-  };
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
@@ -68,36 +55,13 @@ const Footer = () => {
               <li><Link href="/blogs" className="text-zinc-400 hover:text-yellow-400 transition-colors">Blog</Link></li>
               <li><Link href="/faq" className="text-zinc-400 hover:text-yellow-400 transition-colors">FAQ</Link></li>
               <li><Link href="/resources" className="text-zinc-400 hover:text-yellow-400 transition-colors">Resources</Link></li>
-              <li><Link href="/auth/signup" className="text-zinc-400 hover:text-yellow-400 transition-colors">Get Started</Link></li>
+              <li><Link href="/hire-us" className="text-zinc-400 hover:text-yellow-400 transition-colors">Get Started</Link></li>
             </ul>
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <h4 className="text-white font-black text-xl uppercase tracking-widest mb-6">Subscribe!</h4>
-            <form onSubmit={handleSubscribe} className="relative group max-w-sm mb-6">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email Address"
-                required
-                className="w-full bg-white rounded-full py-4 px-8 text-black text-base font-bold outline-none pr-16"
-              />
-              <button
-                type="submit"
-                className="absolute right-2 top-2 bg-yellow-400 hover:bg-black group w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="3" className="group-hover:stroke-yellow-400">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
-            </form>
-
-            {isSubscribed && (
-              <p className="text-green-400 text-sm font-bold mb-4">✓ Subscribed!</p>
-            )}
-
+            <h4 className="text-white font-bold text-xl mb-6">Work with Jobnme</h4>
+            <Link href="/partners" className="text-zinc-300 underline">Apply as a delivery partner</Link>
             <div className="pt-6">
               <p className="text-zinc-500 text-sm font-black uppercase tracking-[0.3em] mb-6">Follow Us</p>
               <div className="flex gap-4">

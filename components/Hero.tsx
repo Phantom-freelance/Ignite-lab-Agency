@@ -18,7 +18,7 @@ export default function Hero() {
               Start your project
             </button>
           </Link>
-          <Link href="/auth/signup">
+          <Link href="/hire-us">
             <button className="bg-yellow-400 cursor-pointer text-black px-8 py-4 rounded-full text-[20px] font-medium hover:bg-white transition-all active:scale-95">
               Apply as a freelancer
             </button>

@@ -19,6 +19,10 @@ const messages: Record<string,string> = {
   auth_rate_limited: 'Too many authentication attempts. Wait before trying again.', rate_limited: 'Too many requests. Wait before trying again.',
   signout_unconfirmed: 'Sign-out could not be confirmed. Try again before leaving a shared computer.',
   password_changed_signout_unconfirmed: 'Your password changed, but sign-out could not be confirmed. Contact your organization owner before using a shared computer.',
+  website_intake_not_configured: 'Online intake is unavailable. Your submission has not been confirmed.',
+  intake_rate_limited: 'Too many submissions. Wait before trying again.',
+  invalid_submission: 'Check the required details and consent before submitting.',
+  invalid_portfolio_url: 'Use an HTTPS portfolio URL without embedded login details.',
 };
 export class CoreError extends Error { constructor(public status: number, public code: string) { super(messages[code] || `The request could not be completed (${status}).`); } }
 export async function coreRequest<T>(path: string, options: RequestInit = {}, notify = true): Promise<T> {

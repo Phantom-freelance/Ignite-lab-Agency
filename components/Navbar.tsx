@@ -58,16 +58,15 @@ export default function Navbar() {
           })}
         </nav>
 
-        <Link href="/auth/signup">
-          <button className="hidden md:block bg-yellow-400 text-black px-6 py-2 rounded-full font-bold text-base hover:bg-yellow-500 transition-transform active:scale-95">
+        <Link href="/hire-us" className="hidden md:block bg-yellow-400 text-black px-6 py-2 rounded-full font-bold text-base hover:bg-yellow-500 transition-transform active:scale-95">
             Get Started
-          </button>
         </Link>
 
         <button 
           className="md:hidden text-white p-2"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
+          aria-expanded={isOpen}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -93,10 +92,8 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <Link href="/auth/signup" onClick={() => setIsOpen(false)}>
-              <button className="bg-yellow-400 text-black px-6 py-4 rounded-full font-bold text-base w-full mt-4 hover:bg-black hover:text-white">
+            <Link href="/hire-us" onClick={() => setIsOpen(false)} className="bg-yellow-400 text-black px-6 py-4 rounded-full font-bold text-base w-full mt-4 hover:bg-black hover:text-white">
                 Get Started
-              </button>
             </Link>
           </nav>
         </div>

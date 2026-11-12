@@ -21,7 +21,7 @@ const aboutUsHero = () => {
             Start your project
           </button>
         </Link>
-        <Link href="/auth/signup">
+        <Link href="/hire-us">
           <button className="cursor-pointer px-10 py-4 rounded-full bg-yellow-400 text-black font-medium text-base md:text-lg transition-all duration-300 hover:bg-white active:scale-95">
             Apply as a freelancer
           </button>
