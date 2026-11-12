@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCoreAuth } from '@/context/core-auth';
 import { scopedRequest,jsonCommand,type Page,type TaskRecord,type Member } from '@/lib/core-http';
 import { OrganizationChoice,button,field,MfaPanel } from './auth';
+import { EvaluationPanel } from './evaluation';
 
 export function CoreShell({children}:{children:ReactNode}) {
   const auth=useCoreAuth(); const router=useRouter();const [error,setError]=useState('');
@@ -62,7 +63,7 @@ export function RequestDetail({recordId}:{recordId:string}) {
   return <article className="space-y-5"><Link href="/dashboard" className="underline">Back to requests</Link><h1 className="text-3xl font-bold">{record.client_name}</h1><p>{record.platform} · {record.status} · Version {record.version}</p>
     <section className="rounded border bg-white p-4"><h2 className="font-semibold">Original inquiry</h2><p className="whitespace-pre-wrap">{record.inquiry}</p></section>
     <dl className="grid gap-4 rounded border p-4 sm:grid-cols-2"><div><dt>Payment</dt><dd>{record.payment_status}</dd></div><div><dt>Delivery</dt><dd>{record.delivery_status}</dd></div></dl>
-    {staff&&<><section><h2 className="font-semibold">AI draft</h2><p className="whitespace-pre-wrap">{record.ai_draft||'No draft has been generated.'}</p></section><NotesEditor key={`${record.record_id}:${record.version}`} record={record} refresh={()=>setRevision((value)=>value+1)}/></>}
+    {staff&&<><EvaluationPanel key={requestKey} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><section><h2 className="font-semibold">AI draft · Requires VA review</h2><p className="whitespace-pre-wrap">{record.ai_draft||'No draft has been generated.'}</p></section><NotesEditor key={`${record.record_id}:${record.version}`} record={record} refresh={()=>setRevision((value)=>value+1)}/></>}
   </article>;
 }
 function MemberEditor({member,saved}:{member:Member;saved:()=>void}) {
