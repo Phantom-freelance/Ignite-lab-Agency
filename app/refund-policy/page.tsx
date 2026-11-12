@@ -14,8 +14,8 @@ export default function RefundPolicy() {
           </section>
 
           <section>
-            <h2 className="text-white text-xl font-bold mb-3">2. Escrow Protection</h2>
-            <p>All payments made through JOB-N-ME are held in escrow until the client confirms satisfactory completion of the work. Funds are only released to the freelancer upon client approval. This protects clients from paying for work that does not meet agreed requirements.</p>
+            <h2 className="text-white text-xl font-bold mb-3">2. Payment Route</h2>
+            <p>Marketplace payments follow the originating marketplace’s permitted route. Direct website payments require an agreed quote and a configured processor. Delivery, client payment settlement and freelancer payout are separate events. JOB-N-ME does not provide escrow.</p>
           </section>
 
           <section>

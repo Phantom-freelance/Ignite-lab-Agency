@@ -1,4 +1,5 @@
 "use client";
+import { API_ORIGIN } from "@/lib/api-config";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -35,7 +36,7 @@ export default function Settings() {
       return;
     }
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/profile`, {
+    fetch(`${API_ORIGIN}/api/profile`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -58,7 +59,7 @@ export default function Settings() {
     const token = localStorage.getItem("token");
     
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/profile`, {
+      const res = await fetch(`${API_ORIGIN}/api/profile`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -98,7 +99,7 @@ export default function Settings() {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/profile/password`, {
+      const res = await fetch(`${API_ORIGIN}/api/profile/password`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -137,7 +138,7 @@ export default function Settings() {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/profile`, {
+      const res = await fetch(`${API_ORIGIN}/api/profile`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -354,7 +355,7 @@ export default function Settings() {
           
           <div className="mb-4">
             <label className="text-zinc-500 text-sm font-bold uppercase mb-2 block">
-              Type "DELETE" to confirm
+              Type &quot;DELETE&quot; to confirm
             </label>
             <input
               type="text"

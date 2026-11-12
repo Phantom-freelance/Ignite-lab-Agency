@@ -17,7 +17,7 @@ const CeoMsg = () => {
         </div>
         
         <div className="text-zinc-400 text-lg space-y-6 mb-12">
-          <p>We're building the future of freelance work - where talent meets opportunity without boundaries.</p>
+          <p>We&apos;re building the future of freelance work - where talent meets opportunity without boundaries.</p>
         </div>
 
         <div className="flex flex-wrap gap-6">

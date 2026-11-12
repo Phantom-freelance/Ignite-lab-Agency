@@ -10,7 +10,7 @@ export default function Disclaimer() {
         <div className="space-y-10 text-zinc-300 leading-relaxed">
           <section>
             <h2 className="text-white text-xl font-bold mb-3">1. General Information</h2>
-            <p>The information provided by JOB-N-ME ("we," "us," or "our") on JOB-N-ME.com is for general informational purposes only. All information on the site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the site.</p>
+            <p>The information provided by JOB-N-ME (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) on JOB-N-ME.com is for general informational purposes only. All information on the site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the site.</p>
           </section>
 
           <section>

@@ -99,7 +99,7 @@ export default function FAQ() {
               Frequently Asked Questions
             </h1>
             <p className="text-zinc-400 text-xl max-w-2xl mx-auto">
-              Got questions? We've got answers. Can't find what you're looking for? Contact our support team.
+              Got questions? We&apos;ve got answers. Can&apos;t find what you&apos;re looking for? Contact our support team.
             </p>
           </div>
 

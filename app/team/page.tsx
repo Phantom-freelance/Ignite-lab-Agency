@@ -105,7 +105,7 @@ export default function Team() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-12 text-center">
             <h2 className="text-4xl font-black text-white mb-4">Want to Join Us?</h2>
             <p className="text-zinc-400 text-lg mb-8">
-              We're always looking for talented individuals to join our growing team.
+              We&apos;re always looking for talented individuals to join our growing team.
             </p>
             <Link
               href="/careers"

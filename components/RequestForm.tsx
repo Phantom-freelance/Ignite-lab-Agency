@@ -59,7 +59,7 @@ const RequestForm = () => {
           <p className="text-yellow-400 text-sm font-bold tracking-widest mb-4">GET IN TOUCH</p>
           <h2 className="text-5xl md:text-7xl font-black text-white mb-6">Request a Quick Quote</h2>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            Tell us about your project and we'll get back to you within 24 hours
+            Tell us about your project and we&apos;ll get back to you within 24 hours
           </p>
         </motion.div>
 
@@ -140,7 +140,7 @@ const RequestForm = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center mt-6 text-green-400 font-bold"
           >
-            Thank you! We'll get back to you soon.
+            Thank you! We&apos;ll get back to you soon.
           </motion.div>
         )}
       </motion.div>

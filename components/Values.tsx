@@ -4,7 +4,7 @@ import Image from "next/image"
 
 export default function ValueProposition() {
   const steps = [
-    { title: "Escrow", subtitle: "Secured" },
+    { title: "Delivery", subtitle: "Reviewed" },
     { title: "Verified", subtitle: "Freelancers" },
     { title: "Fast", subtitle: "Turnaround" },
     { title: "Transparent", subtitle: "Workflow" },
@@ -145,7 +145,7 @@ export default function ValueProposition() {
   {/* VERTICAL STEPS LIST */}
   <div className="flex flex-col items-center gap-16 text-center">
     {[
-      { t: "Escrow", s: "Secured" },
+      { t: "Delivery", s: "Reviewed" },
       { t: "Verified", s: "Freelancers" },
       { t: "Fast", s: "Turnaround" },
       { t: "Transparent", s: "Workflow" }

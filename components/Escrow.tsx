@@ -30,8 +30,8 @@ const EscrowProcess = () => {
       height: "h-48 md:h-[40%]", // Increased slightly to prevent squishing
     },
     {
-      label: "Funds Secured",
-      title: "Escrow",
+      label: "VA Reviews",
+      title: "Scope",
       icon: <ShieldCheck className="w-8 h-8 md:w-10 md:h-10" />,
       height: "h-56 md:h-[60%]",
     },
@@ -42,8 +42,8 @@ const EscrowProcess = () => {
       height: "h-64 md:h-[80%]",
     },
     {
-      label: "Approval &",
-      title: "Release",
+      label: "QA &",
+      title: "Delivery",
       icon: <Check className="w-10 h-10 md:w-12 md:h-12" />,
       height: "h-72 md:h-[100%]",
     }
@@ -63,10 +63,10 @@ const EscrowProcess = () => {
           <h4 className="text-sm md:text-lg font-bold tracking-widest text-zinc-500 mb-4">Secure Process</h4>
           <h2 className="text-5xl md:text-8xl font-black mb-6 text-transparent leading-none"
               style={{ WebkitTextStroke: '1.5px #FFD700' }}>
-            How Escrow Works
+            How Delivery Works
           </h2>
           <p className="text-zinc-400 max-w-3xl text-lg md:text-2xl">
-            Our multi-stage security process ensures that funds are only released when milestones are met.
+            A VA coordinates scope, freelancer assignment, quality checks and delivery. Marketplace payments stay on their marketplace; direct payments and freelancer payouts are tracked separately.
           </p>
         </div>
       </div>

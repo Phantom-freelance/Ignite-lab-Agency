@@ -66,7 +66,7 @@ export default function Careers() {
               Build The Future With Us
             </h1>
             <p className="text-zinc-400 text-xl max-w-2xl mx-auto">
-              We're looking for talented individuals who are passionate about creating exceptional digital experiences.
+              We&apos;re looking for talented individuals who are passionate about creating exceptional digital experiences.
             </p>
           </div>
 
@@ -151,9 +151,9 @@ export default function Careers() {
 
           {/* CTA Section */}
           <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-12 text-center">
-            <h2 className="text-4xl font-black text-black mb-4">Don't See Your Role?</h2>
+            <h2 className="text-4xl font-black text-black mb-4">Don&apos;t See Your Role?</h2>
             <p className="text-black/80 text-lg mb-8">
-              We're always looking for talented people. Send us your resume!
+              We&apos;re always looking for talented people. Send us your resume!
             </p>
             <button className="bg-black text-yellow-400 px-8 py-4 rounded-full font-bold text-lg hover:bg-zinc-900 transition-all">
               Send Resume →

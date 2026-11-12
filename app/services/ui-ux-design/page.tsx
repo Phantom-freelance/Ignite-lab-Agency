@@ -47,7 +47,7 @@ export default function UIUXDesign() {
             <div className="bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
               <h3 className="text-2xl font-bold text-white mb-4">Ready to Start?</h3>
               <p className="text-zinc-400 mb-6">
-                Let's create an exceptional user experience together.
+                Let&apos;s create an exceptional user experience together.
               </p>
               <Link href="/contact">
                 <button className="w-full bg-yellow-400 text-black py-4 rounded-full font-bold text-lg hover:bg-white transition-all active:scale-95">

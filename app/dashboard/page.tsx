@@ -1,4 +1,6 @@
 "use client";
+import type { ClientOrder } from "@/lib/client-types";
+import { API_ORIGIN } from "@/lib/api-config";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -6,7 +8,7 @@ import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
   const router = useRouter();
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<ClientOrder[]>([]);
   const [user, setUser] = useState({ name: "" });
   const [loading, setLoading] = useState(true);
 
@@ -18,7 +20,7 @@ export default function Dashboard() {
     }
 
     // Fetch user profile
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/profile`, {
+    fetch(`${API_ORIGIN}/api/profile`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -26,7 +28,7 @@ export default function Dashboard() {
       .catch(() => {});
 
     // Fetch orders
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/orders`, {
+    fetch(`${API_ORIGIN}/api/orders`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

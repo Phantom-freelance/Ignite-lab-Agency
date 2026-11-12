@@ -70,7 +70,7 @@ const SpecialistsSection = () => {
             Work Only with Specialists
           </h2>
           <p className="text-2xl md:text-3xl font-regular leading-tight max-w-5xl">
-            You would never go to your GP for heart surgery. We've handpicked our team to be top-notch web designers and true web purists.
+            You would never go to your GP for heart surgery. We&apos;ve handpicked our team to be top-notch web designers and true web purists.
           </p>
         </motion.div>
 

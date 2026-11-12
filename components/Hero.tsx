@@ -9,7 +9,7 @@ export default function Hero() {
       
       <div className="relative z-10 text-center max-w-6xl mx-auto">
         <h3 className="text-lg md:text-2xl text-zinc-400 mb-8 font-light">
-          We unite top freelancers under one roof — flexible, fast, escrow-protected.
+          We unite top freelancers under one roof — flexible, fast, coordinated by our team.
         </h3>
         
         <div className="flex flex-col sm:flex-row gap-4 mt-10 justify-center">

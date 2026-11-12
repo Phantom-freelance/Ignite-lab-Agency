@@ -1,24 +1,10 @@
 "use client";
-import { useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 function CheckoutSuccessContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session_id");
-
-  useEffect(() => {
-    if (sessionId) {
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/verify-payment`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId }),
-      }).catch(console.error);
-    }
-  }, [sessionId]);
 
   return (
     <main className="w-full min-h-screen flex flex-col bg-black">
@@ -29,14 +15,14 @@ function CheckoutSuccessContent() {
             <span className="text-7xl">✅</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-black text-white mb-6">
-            Payment Successful!
+            Payment confirmation pending
           </h1>
           
           <p className="text-xl text-zinc-400 mb-8">
-            Thank you for your order! We've received your payment and will start working on your project right away.
+            A return to this page does not confirm payment. Check your billing record after the payment provider has confirmed the transaction.
           </p>
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 mb-8">
-            <p className="text-zinc-500 text-sm font-bold uppercase mb-2">What's Next?</p>
+            <p className="text-zinc-500 text-sm font-bold uppercase mb-2">What&apos;s Next?</p>
             <ul className="space-y-3 text-left">
               <li className="flex items-start gap-3">
                 <span className="text-yellow-400 text-xl">📧</span>

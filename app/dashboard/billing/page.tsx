@@ -1,11 +1,13 @@
 "use client";
+import type { ClientInvoice } from "@/lib/client-types";
+import { API_ORIGIN } from "@/lib/api-config";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Billing() {
   const router = useRouter();
-  const [invoices, setInvoices] = useState<any[]>([]);
+  const [invoices, setInvoices] = useState<ClientInvoice[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -15,7 +17,7 @@ export default function Billing() {
       return;
     }
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/billing/invoices`, {
+    fetch(`${API_ORIGIN}/api/billing/invoices`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

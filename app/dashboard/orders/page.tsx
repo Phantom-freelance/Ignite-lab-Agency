@@ -1,4 +1,6 @@
 "use client";
+import type { ClientOrder } from "@/lib/client-types";
+import { API_ORIGIN } from "@/lib/api-config";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -7,7 +9,7 @@ const FILTERS = ["all", "active", "completed", "pending"];
 
 export default function Orders() {
   const router = useRouter();
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<ClientOrder[]>([]);
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
 
@@ -18,7 +20,7 @@ export default function Orders() {
       return;
     }
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/orders`, {
+    fetch(`${API_ORIGIN}/api/orders`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

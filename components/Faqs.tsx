@@ -6,11 +6,11 @@ import Image from 'next/image';
 
 const faqData = [
   {
-    question: "How is Escrow different from other web designers in Melbourne?",
+    question: "How is Jobnme different from other web designers in Melbourne?",
     answer: "Unlike traditional agencies, we focus on sales-driven architecture. We don't just build websites; we build conversion funnels that use 'pre-suasion' psychology."
   },
   {
-    question: "What makes Escrow web design sales-driven?",
+    question: "What makes Jobnme web design sales-driven?",
     answer: "We blend human behavior psychology with modern technology. Every button placement and content block is designed to guide the user toward a specific action."
   },
   {
@@ -18,7 +18,7 @@ const faqData = [
     answer: "Yes! We build primarily on user-friendly platforms and provide custom training videos so you can update text and images without needing a developer."
   },
   {
-    question: "Can Escrow redesign my existing website instead of starting from scratch?",
+    question: "Can Jobnme redesign my existing website instead of starting from scratch?",
     answer: "Absolutely. We can perform a conversion audit on your current site and implement a strategic redesign to improve performance."
   }
 ];

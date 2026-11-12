@@ -21,7 +21,7 @@ export default function CheckoutCancel() {
           </h1>
           
           <p className="text-xl text-zinc-400 mb-8">
-            No worries! Your payment was not processed. You can try again whenever you're ready.
+            No worries! Your payment was not processed. You can try again whenever you&apos;re ready.
           </p>
 
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 mb-8">

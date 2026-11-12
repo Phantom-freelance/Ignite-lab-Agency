@@ -15,7 +15,7 @@ const workSans = Work_Sans({
 
 export const metadata: Metadata = {
   title: "JOB-N-ME — Freelance Marketplace",
-  description: "JOB-N-ME connects top freelancers with clients worldwide. Fast, flexible, escrow-protected.",
+  description: "JOB-N-ME connects top freelancers with clients worldwide. Fast, flexible, coordinated by our team.",
 };
 
 export default function RootLayout({

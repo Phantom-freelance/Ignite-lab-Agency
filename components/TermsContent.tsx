@@ -11,7 +11,7 @@ const TermsContent = () => {
             1. <span className="text-yellow-400">Acceptance</span> of Terms
           </h2>
           <p className="text-zinc-300 text-lg">
-            By accessing and using <span className="text-yellow-400 font-semibold">Job-N-Me Agency ("Job-N-Me")</span>, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
+            By accessing and using <span className="text-yellow-400 font-semibold">Job-N-Me Agency (&quot;Job-N-Me&quot;)</span>, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
           </p>
         </div>
 
@@ -47,13 +47,13 @@ const TermsContent = () => {
             4. <span className="text-yellow-400">Payment</span> Terms
           </h2>
           <p className="text-zinc-300 text-lg mb-4">
-            All payments are processed through our secure <span className="text-yellow-400 font-semibold">escrow system</span>:
+            Payment routes depend on where the project originated. This service does not provide escrow:
           </p>
           <ul className="space-y-3 ml-6">
-            <li className="text-zinc-400 text-lg">• Clients fund projects upfront into escrow</li>
-            <li className="text-zinc-400 text-lg">• Freelancers are paid upon milestone completion</li>
-            <li className="text-zinc-400 text-lg">• Disputes are handled through our resolution process</li>
-            <li className="text-zinc-400 text-lg">• Service fees are deducted from each transaction</li>
+            <li className="text-zinc-400 text-lg">• Marketplace client payments follow that marketplace’s permitted route</li>
+            <li className="text-zinc-400 text-lg">• Direct website payments require an agreed quote and a configured processor</li>
+            <li className="text-zinc-400 text-lg">• Freelancer payout is separate from client payment and delivery</li>
+            <li className="text-zinc-400 text-lg">• Fees, refunds and payout terms must be agreed before work starts</li>
           </ul>
         </div>
 

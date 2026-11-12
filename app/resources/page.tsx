@@ -109,7 +109,7 @@ export default function Resources() {
               Need Something Specific?
             </h2>
             <p className="text-zinc-400 text-lg mb-8">
-              Can't find the resource you're looking for? Let us know and we'll create it for you.
+              Can&apos;t find the resource you&apos;re looking for? Let us know and we&apos;ll create it for you.
             </p>
             <Link
               href="/contact"

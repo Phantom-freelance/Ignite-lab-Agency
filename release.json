@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "release": "foundation-v1-dev",
+  "repository": "Ignite-lab-Agency",
+  "deployable": true,
+  "api_contract": "foundation-v1",
+  "automation_enabled": false,
+  "production_approved": false,
+  "schema_release": null,
+  "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87"
+}
