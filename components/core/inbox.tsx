@@ -3,6 +3,7 @@ import {useEffect,useId,useState} from 'react';
 import Link from 'next/link';
 import {useCoreAuth} from '@/context/core-auth';
 import {scopedRequest,type Page} from '@/lib/core-http';
+import {PartnerReviewPanel} from './partner-review';
 type Submission={id:string;kind:string;name:string;email:string;received_at:string;record_id:string|null};
 type Detail={id:string;kind:string;received_at:string;record_id:string|null;consent_notice:string;payload:Record<string,string|boolean>};
 export function WebsiteInbox(){
@@ -26,9 +27,10 @@ export function WebsiteSubmission({submissionId}:{submissionId:string}){
  useEffect(()=>{let active=true;scopedRequest<Detail>(user?.organization_id,'/submissions/'+encodeURIComponent(submissionId)).then((data)=>{if(active)setStored({key,data});}).catch((error)=>{if(active)setFailure({key,message:error.message});});return()=>{active=false;};},[user?.organization_id,submissionId,key]);
  if(failure?.key===key)return <p role="alert">{failure.message}</p>;const data=stored?.key===key?stored.data:null;if(!data)return <p role="status">Loading submission…</p>;
  const labels:Record<string,string>={name:'Name',email:'Email',phone:'Phone',service:'Service',skills:'Skills',availability:'Availability',portfolio:'Portfolio URL',message:'Original message'};
- return <article className="space-y-5"><Link href="/dashboard/inbox" className="underline">Back to website inbox</Link><h1 className="text-3xl font-bold">{String(data.payload.name)}</h1><p>{data.kind} · Received {new Date(data.received_at).toLocaleString()}</p>
+ return <article className="space-y-5"><Link href="/dashboard/inbox" className="underline">Back to website inbox</Link><h1 className="break-words text-3xl font-bold">{String(data.payload.name)}</h1><p>{data.kind} · Received {new Date(data.received_at).toLocaleString()}</p>
   <dl className="space-y-4 rounded border bg-white p-5">{Object.entries(labels).filter(([field])=>data.payload[field]!==undefined).map(([field,label])=><div key={field}><dt className="font-semibold">{label}</dt><dd className="whitespace-pre-wrap break-words">{String(data.payload[field]||'Not provided')}</dd></div>)}</dl>
   <p>Consent recorded for this submission: {data.payload.consent===true?'Yes':'No'} · Notice {data.consent_notice}. No marketing subscription.</p>
-  {data.record_id?<Link className="underline" href={'/dashboard/orders/'+data.record_id}>Open linked inquiry</Link>:<p>Partner application received. Vetting, approval, terms and account access require separate review; this receipt grants none of them.</p>}
+  {data.record_id?<Link className="underline" href={'/dashboard/orders/'+data.record_id}>Open linked inquiry</Link>:<p>Partner application received. Internal review and any owner identity link are recorded below. Onboarding, terms and account access remain separate.</p>}
+  {data.kind==='partner'&&<PartnerReviewPanel applicationId={submissionId}/>}
  </article>;
 }
