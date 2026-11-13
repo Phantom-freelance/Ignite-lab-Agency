@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "direct-portal-v1-dev",
+  "release": "direct-quotes-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "direct-portal-v1",
+  "api_contract": "direct-quotes-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0009_direct_portal_replies.sql",
+  "schema_release": "0010_direct_quotes.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }

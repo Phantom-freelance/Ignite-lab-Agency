@@ -19,3 +19,5 @@ Direct conversation extension: `conversation-takeover-v1` / migration0007. Expli
 Durable in-app notifications: `durable-notifications-v1` / migration0008. Reply/follow-up intent is persisted before async processing; a separately configured notification.process worker publishes records with current recipient checks. Both dashboards expose Notifications and owner job audit/replay. Personal read, conversation acknowledgment and follow-up completion remain separate. Slack/email/client sends remain unavailable; see the core `docs/NOTIFICATIONS.md` runbook.
 
 Direct human portal reply extension: `direct-portal-v1` / migration0009. The assigned active VA saves/reviews/explicitly posts a versioned reply; the bound client sees posted thread entries and may explicitly mark read. No email/marketplace delivery or automatic agreement/payment transition. See core `docs/DIRECT_PORTAL.md`.
+
+Direct quotes: API contract `direct-quotes-v1`, schema `0010_direct_quotes.sql`. Explicit human offer and exact-version client acceptance are local records; payment/project conversion remain unavailable. See the core backend `docs/DIRECT_QUOTES.md`.
