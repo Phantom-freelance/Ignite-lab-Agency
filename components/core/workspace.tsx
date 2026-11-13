@@ -7,6 +7,7 @@ import { scopedRequest,jsonCommand,type Page,type TaskRecord,type Member } from 
 import { OrganizationChoice,button,field,MfaPanel } from './auth';
 import { EvaluationPanel } from './evaluation';
 import {DraftReviewPanel} from './draft-review';
+import {ConversationPanel} from './conversation';
 
 export function CoreShell({children}:{children:ReactNode}) {
   const auth=useCoreAuth(); const router=useRouter();const [error,setError]=useState('');
@@ -14,7 +15,7 @@ export function CoreShell({children}:{children:ReactNode}) {
   if(auth.loading)return <p className="p-8">Checking session…</p>;
   if(!auth.isAuthenticated)return <main className="p-8"><p role="alert">{auth.error||'Sign in and complete account verification to continue.'}</p><Link className="underline" href={auth.loginPath}>Sign in</Link></main>;
   return <div className="min-h-screen bg-gray-50 text-gray-950"><header className="border-b bg-white p-4"><div className="mx-auto flex max-w-6xl flex-wrap items-center gap-5">
-    <Link href="/dashboard" className="text-xl font-bold">Jobnme</Link><nav className="flex flex-wrap gap-4"><Link className="underline" href="/dashboard">Requests</Link>{auth.user?.roles.some((role)=>['owner','va'].includes(role))&&<Link className="underline" href="/dashboard/inbox">Website inbox</Link>}{auth.user?.roles.some((role)=>['owner','va'].includes(role))&&<Link className="underline" href="/dashboard/employees">Employee evidence</Link>}{auth.user?.roles.some((role)=>['owner','va'].includes(role))&&<Link className="underline" href="/dashboard/generation">AI settings</Link>}<Link className="underline" href="/dashboard/settings">Account</Link>{auth.user?.roles.includes('owner')&&<Link className="underline" href="/dashboard/users">Team access</Link>}</nav><span className="ml-auto">{auth.user?.name}</span>
+    <Link href="/dashboard" className="text-xl font-bold">Jobnme</Link><nav className="flex flex-wrap gap-4"><Link className="underline" href="/dashboard">Requests</Link>{auth.user?.roles.some((role)=>['owner','va'].includes(role))&&<><Link className="underline" href="/dashboard/inbox">Website inbox</Link><Link className="underline" href="/dashboard/conversations">Conversations</Link></>}{auth.user?.roles.some((role)=>['owner','va'].includes(role))&&<Link className="underline" href="/dashboard/employees">Employee evidence</Link>}{auth.user?.roles.some((role)=>['owner','va'].includes(role))&&<Link className="underline" href="/dashboard/generation">AI settings</Link>}<Link className="underline" href="/dashboard/settings">Account</Link>{auth.user?.roles.includes('owner')&&<Link className="underline" href="/dashboard/users">Team access</Link>}</nav><span className="ml-auto">{auth.user?.name}</span>
     <button className="underline" onClick={()=>void auth.logout().then(()=>router.replace(auth.loginPath)).catch((problem)=>setError(problem.message))}>Sign out</button></div></header>
     <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-8"><OrganizationChoice/>{error&&<p role="alert" className="text-red-700">{error}</p>}{children}</main></div>;
 }
@@ -64,6 +65,8 @@ export function RequestDetail({recordId}:{recordId:string}) {
   return <article className="space-y-5"><Link href="/dashboard" className="underline">Back to requests</Link><h1 className="text-3xl font-bold">{record.client_name}</h1><p>{record.platform} · {record.status} · Version {record.version}</p>
     <section className="rounded border bg-white p-4"><h2 className="font-semibold">Original inquiry</h2><p className="whitespace-pre-wrap">{record.inquiry}</p></section>
     <dl className="grid gap-4 rounded border p-4 sm:grid-cols-2"><div><dt>Payment</dt><dd>{record.payment_status}</dd></div><div><dt>Delivery</dt><dd>{record.delivery_status}</dd></div></dl>
+    {record.platform==='direct'&&(staff||user?.roles.includes('client'))&&<ConversationPanel key={requestKey+':conversation'} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/>}
+    {record.platform!=='direct'&&<p>Conversation access must use an approved source-platform integration; direct portal messaging is unavailable for this marketplace request.</p>}
     {staff&&<><EvaluationPanel key={requestKey} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><DraftReviewPanel key={requestKey+':drafts'} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><NotesEditor key={`${record.record_id}:${record.version}`} record={record} refresh={()=>setRevision((value)=>value+1)}/></>}
   </article>;
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "release": "generation-controls-v1-dev",
+  "release": "conversation-takeover-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "generation-controls-v1",
+  "api_contract": "conversation-takeover-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0006_generation_controls.sql",
+  "schema_release": "0007_conversation_takeover.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87"
 }

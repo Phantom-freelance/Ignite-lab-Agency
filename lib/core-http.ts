@@ -8,6 +8,9 @@ export interface TaskRecord {
 export interface Page<T> { items: T[]; total: number; page: number; limit: number }
 export interface Member { id: string; name: string; email: string; roles: string[]; active: boolean; version: number }
 const messages: Record<string,string> = {
+  conversation_changed: 'A client replied after this draft was saved. Save a new draft using the current conversation before reviewing.',
+  direct_conversation_only: 'This request must use its permitted source-platform conversation. Direct portal messaging is unavailable.',
+  invalid_participant: 'Choose a current active client and VA from this organization.',
   pricing_scope_unknown: 'This receipt uses a different model or pricing scope. Keep the hold for account review; do not apply the configured standard price.',
   generation_disabled: 'There are no current owner-approved generation settings. Ask your owner to review the configuration.',
   employee_evidence_required: 'Approval needs an active employee with reviewed facts and current availability. Save a new draft using the current evidence first.',
