@@ -21,3 +21,5 @@ Durable in-app notifications: `durable-notifications-v1` / migration0008. Reply/
 Direct human portal reply extension: `direct-portal-v1` / migration0009. The assigned active VA saves/reviews/explicitly posts a versioned reply; the bound client sees posted thread entries and may explicitly mark read. No email/marketplace delivery or automatic agreement/payment transition. See core `docs/DIRECT_PORTAL.md`.
 
 Direct quotes: API contract `direct-quotes-v1`, schema `0010_direct_quotes.sql`. Explicit human offer and exact-version client acceptance are local records; payment/project conversion remain unavailable. See the core backend `docs/DIRECT_QUOTES.md`.
+
+Direct project setup: `direct-projects-v1` / `0011_direct_projects.sql`. Owner/current assigned VA explicitly converts an accepted direct quote into one project and blocked-funding task. Payment and work remain pending; see the core backend `docs/DIRECT_PROJECTS.md`.

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "direct-quotes-v1-dev",
+  "release": "direct-projects-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "direct-quotes-v1",
+  "api_contract": "direct-projects-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0010_direct_quotes.sql",
+  "schema_release": "0011_direct_projects.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
