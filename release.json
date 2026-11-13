@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "durable-notifications-v1-dev",
+  "release": "direct-portal-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "durable-notifications-v1",
+  "api_contract": "direct-portal-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0008_durable_notifications.sql",
+  "schema_release": "0009_direct_portal_replies.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
