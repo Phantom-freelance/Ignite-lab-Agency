@@ -8,6 +8,7 @@ export interface TaskRecord {
 export interface Page<T> { items: T[]; total: number; page: number; limit: number }
 export interface Member { id: string; name: string; email: string; roles: string[]; active: boolean; version: number }
 const messages: Record<string,string> = {
+  notification_context_changed: 'This notification no longer matches the current conversation or assignment. Refresh and review the current work.',
   conversation_changed: 'A client replied after this draft was saved. Save a new draft using the current conversation before reviewing.',
   direct_conversation_only: 'This request must use its permitted source-platform conversation. Direct portal messaging is unavailable.',
   invalid_participant: 'Choose a current active client and VA from this organization.',
