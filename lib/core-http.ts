@@ -8,6 +8,8 @@ export interface TaskRecord {
 export interface Page<T> { items: T[]; total: number; page: number; limit: number }
 export interface Member { id: string; name: string; email: string; roles: string[]; active: boolean; version: number }
 const messages: Record<string,string> = {
+  pricing_scope_unknown: 'This receipt uses a different model or pricing scope. Keep the hold for account review; do not apply the configured standard price.',
+  generation_disabled: 'There are no current owner-approved generation settings. Ask your owner to review the configuration.',
   employee_evidence_required: 'Approval needs an active employee with reviewed facts and current availability. Save a new draft using the current evidence first.',
   invalid_transition: 'This review decision is closed or already recorded. Save a new draft version to reopen review.',
   invalid_session: 'Your session has ended. Sign in again.', invalid_credentials_or_code: 'The credentials or verification code were not accepted.',
