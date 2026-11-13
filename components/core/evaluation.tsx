@@ -52,7 +52,7 @@ export function EvaluationPanel({ recordId, refresh }: { recordId: string; refre
           <p>The AUD projection uses cents rounded down.</p>
         </details>}
       </div>)}
-      {data.drafts.map((entry) => <details key={entry.id}><summary className="cursor-pointer underline">Draft version {entry.version} · Requires VA review</summary><p className="whitespace-pre-wrap">{entry.draft.text}</p></details>)}
+      <p>Current draft versions and review decisions are shown in Draft authoring and review below.</p>
     </>}
   </section>;
 }
