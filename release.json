@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "payment-route-declarations-v1-dev",
+  "release": "operations-workload-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "payment-route-declarations-v1",
+  "api_contract": "operations-workload-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0017_payment_route_declarations.sql",
+  "schema_release": "0018_operations_workload.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
