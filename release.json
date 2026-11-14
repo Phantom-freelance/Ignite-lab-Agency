@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "project-permissions-v1-dev",
+  "release": "funding-reports-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "project-permissions-v1",
+  "api_contract": "funding-reports-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0014_project_permissions.sql",
+  "schema_release": "0015_funding_reports.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }

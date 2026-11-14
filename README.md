@@ -29,3 +29,5 @@ Private partner review: `partner-review-v1` / `0012_partner_review.sql`. Version
 Approved onboarding documents: `onboarding-documents-v1` / `0013_onboarding_documents.sql`. Owners publish actual approved terms/NDA without legal defaults; the bound freelancer explicitly acknowledges exact versions. Private review evidence, invitation delivery, project permissions, funding and work authorization remain separate. See core `docs/ONBOARDING_DOCUMENTS.md`.
 
 Project-specific permissions: `project-permissions-v1` / `0014_project_permissions.sql`. Private owner-reviewed subcontracting/access scope, client/source approval evidence, expiry and immutable history for an existing project and bound freelancer. No file/project/work access grant; onboarding, funding and assignment remain separate. See core `docs/PROJECT_PERMISSIONS.md`.
+
+Reported funding evidence: `funding-reports-v1` / `0015_funding_reports.sql`. Owner/finance preserve original money/source/account/reference and review immutable reported evidence. Internal checks do not establish provider reconciliation, available funds, payment/release/payout or work authorization. See core `docs/FUNDING_REPORTS.md`.

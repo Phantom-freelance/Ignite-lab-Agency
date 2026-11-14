@@ -1,0 +1,6 @@
+export type FundingProject={id:string;created_at:string;quote_currency:string;quote_amount_minor:string;quote_currency_exponent:2;funding_status:'required';payment_status:'pending';work_authorized:false;provider_reconciliation:'unavailable'};
+export type FundingReview={id:string;version:number;decision:'checked'|'rejected'|'needs_information';note:string;evidence_reference:string;actor_profile_id:string;created_at:string;authority_current:boolean};
+export type FundingReport={id:string;project_id:string;source_label:string;account_reference:string;external_reference:string;amount_text:string;amount_minor:string;currency:string;currency_exponent:number;evidence_reference:string;note:string;actor_profile_id:string;created_at:string;quote_comparison:'matches_quote'|'different_amount'|'different_currency_or_scale';review_version:number;latest_review:FundingReview|null;internally_checked:boolean;provider_reconciled:false;available_amount_minor:null;work_authorized:false};
+export type FundingReports={project:FundingProject;items:FundingReport[];total:number;page:number;limit:number};
+export type FundingHistory={report:FundingReport;items:FundingReview[];total:number;page:number;limit:number};
+export type FundingReceipt={event_id:string;project_id:string;report_id:string;action:'report'|'review';review_id:string|null;review_version:number|null;created_at:string};
