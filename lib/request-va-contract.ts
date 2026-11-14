@@ -1,0 +1,3 @@
+export type VaCandidate={id:string;name:string;membership_version:number};
+export type VaAssignmentEvent={id:string;version:number;record_version:number;target_profile_id:string|null;target_name:string|null;target_membership_version:number|null;actor_profile_id:string;note:string;created_at:string;revocation:{reason:'target_authority_changed';created_at:string}|null};
+export type VaAssignmentHistory={record_id:string;record_version:number;version:number;conversation_bound:boolean;can_assign:boolean;stored_assignee_id:string|null;stored_assignee_name:string|null;effective_assignee_id:string|null;effective_assignee_name:string|null;stale:boolean;items:VaAssignmentEvent[];total:number;page:number;limit:number};

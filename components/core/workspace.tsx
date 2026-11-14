@@ -8,6 +8,7 @@ import { OrganizationChoice,button,field,MfaPanel } from './auth';
 import { EvaluationPanel } from './evaluation';
 import {DraftReviewPanel} from './draft-review';
 import {ConversationPanel} from './conversation';
+import {RequestVaAssignment} from './request-va-assignment';
 
 export function CoreShell({children}:{children:ReactNode}) {
   const auth=useCoreAuth(); const router=useRouter();const [error,setError]=useState('');
@@ -65,9 +66,9 @@ export function RequestDetail({recordId}:{recordId:string}) {
   return <article className="space-y-5"><Link href="/dashboard" className="underline">Back to requests</Link><h1 className="text-3xl font-bold">{record.client_name}</h1><p>{record.platform} · {record.status} · Version {record.version}</p>
     <section className="rounded border bg-white p-4"><h2 className="font-semibold">Original inquiry</h2><p className="whitespace-pre-wrap">{record.inquiry}</p></section>
     <dl className="grid gap-4 rounded border p-4 sm:grid-cols-2"><div><dt>Payment</dt><dd>{record.payment_status}</dd></div><div><dt>Delivery</dt><dd>{record.delivery_status}</dd></div></dl>
-    {record.platform==='direct'&&(staff||user?.roles.includes('client'))&&<ConversationPanel key={requestKey+':conversation'} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/>}
+    {record.platform==='direct'&&(staff||user?.roles.includes('client'))&&<ConversationPanel key={requestKey+':conversation'} recordId={record.record_id} assignedVa={record.assigned_operator} refresh={()=>setRevision((value)=>value+1)}/>}
     {record.platform!=='direct'&&<p>Conversation access must use an approved source-platform integration; direct portal messaging is unavailable for this marketplace request.</p>}
-    {staff&&<><EvaluationPanel key={requestKey} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><DraftReviewPanel key={requestKey+':drafts'} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><NotesEditor key={`${record.record_id}:${record.version}`} record={record} refresh={()=>setRevision((value)=>value+1)}/></>}
+    {staff&&<><RequestVaAssignment key={requestKey+':assignment'} recordId={record.record_id} changed={()=>setRevision((value)=>value+1)}/><EvaluationPanel key={requestKey} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><DraftReviewPanel key={requestKey+':drafts'} recordId={record.record_id} refresh={()=>setRevision((value)=>value+1)}/><NotesEditor key={`${record.record_id}:${record.version}`} record={record} refresh={()=>setRevision((value)=>value+1)}/></>}
   </article>;
 }
 function MemberEditor({member,saved}:{member:Member;saved:()=>void}) {
