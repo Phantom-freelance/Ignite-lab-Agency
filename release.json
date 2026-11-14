@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "request-va-assignment-v1-dev",
+  "release": "team-workload-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "request-va-assignment-v1",
+  "api_contract": "team-workload-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0019_request_va_assignment.sql",
+  "schema_release": "0020_team_workload.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
