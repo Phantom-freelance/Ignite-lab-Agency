@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "onboarding-documents-v1-dev",
+  "release": "project-permissions-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "onboarding-documents-v1",
+  "api_contract": "project-permissions-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0013_onboarding_documents.sql",
+  "schema_release": "0014_project_permissions.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }

@@ -27,3 +27,5 @@ Direct project setup: `direct-projects-v1` / `0011_direct_projects.sql`. Owner/c
 Private partner review: `partner-review-v1` / `0012_partner_review.sql`. Versioned staff decisions and owner evidence link an application to an existing authorized freelancer account; onboarding, terms/NDA, funding and assignment stay separate. See core `docs/PARTNER_REVIEW.md`.
 
 Approved onboarding documents: `onboarding-documents-v1` / `0013_onboarding_documents.sql`. Owners publish actual approved terms/NDA without legal defaults; the bound freelancer explicitly acknowledges exact versions. Private review evidence, invitation delivery, project permissions, funding and work authorization remain separate. See core `docs/ONBOARDING_DOCUMENTS.md`.
+
+Project-specific permissions: `project-permissions-v1` / `0014_project_permissions.sql`. Private owner-reviewed subcontracting/access scope, client/source approval evidence, expiry and immutable history for an existing project and bound freelancer. No file/project/work access grant; onboarding, funding and assignment remain separate. See core `docs/PROJECT_PERMISSIONS.md`.
