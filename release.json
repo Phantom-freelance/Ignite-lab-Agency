@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "release": "workload-filters-v1-dev",
+  "release": "workload-ordering-v1-dev",
   "repository": "Ignite-lab-Agency",
   "deployable": true,
-  "api_contract": "workload-filters-v1",
+  "api_contract": "workload-ordering-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0021_workload_filters.sql",
+  "schema_release": "0022_workload_ordering.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
