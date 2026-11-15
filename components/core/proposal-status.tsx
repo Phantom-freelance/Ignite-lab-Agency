@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import type {ProposalStatus} from '@/lib/project-readiness-contract';
+export function DeliveryProposalStatus({status,projectId}:{status:ProposalStatus|undefined;projectId:string}){
+ return <div aria-label="Delivery proposal status" className="min-w-0 space-y-2"><h3 className="font-semibold">Internal delivery proposal</h3>{!status?<p role="alert">Proposal status unavailable. Refresh before review.</p>:status.state==='none'?<p>No delivery proposal recorded.</p>:<><p>Latest internal state: {status.state.replaceAll('_',' ')}. Revision {status.revision}; {status.event_count} recorded events.</p><p>Proposal context: {status.context_current?'current snapshot':'stale or expired'}.</p>{status.awaiting_owner_review&&<p>Awaiting internal owner review.</p>}{status.needs_fresh_proposal&&<p>Fresh proposal or revised terms needed before another review.</p>}<p>Recorded {status.latest_at}. Internal review is not freelancer acceptance, permission to work or a financial commitment.</p></>}<Link className="underline" href={`/dashboard/projects/${projectId}#delivery-proposal-history`}>Open delivery proposal history</Link></div>;
+}
