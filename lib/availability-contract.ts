@@ -1,0 +1,4 @@
+export type Availability={id:string;revision:number;weekly_hours:number;starts_at:string;ends_at:string;valid_until:string;note:string;created_at:string;state:'current'|'scheduled'|'expired'|'stale'|'superseded';self_reported:true;capacity_reserved:false;work_authorized:false};
+export type AvailabilityHistory={binding_id:string;link_id:string|null;identity_current:boolean;can_declare:boolean;revision:number;total:number;latest:Availability|null;items:Availability[];page:number;limit:number;as_of:string;self_reported:true;capacity_reserved:false;work_authorized:false};
+export type AvailabilityPayload={expected_revision:number;link_id:string;weekly_hours:number;starts_at:string;ends_at:string;valid_until:string;note:string};
+export type AvailabilityReceipt={event_id:string;revision:number;binding_id:string;created_at:string;self_reported:true;capacity_reserved:false;work_authorized:false};
