@@ -6,7 +6,7 @@
   "api_contract": "workload-ordering-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0025_project_readiness.sql",
+  "schema_release": "0026_project_readiness_list.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
