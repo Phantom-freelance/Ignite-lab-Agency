@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useCoreAuth} from '@/context/core-auth';
 import {scopedRequest,jsonCommand} from '@/lib/core-http';
 import type {DirectProject,ProjectContext,ProjectReceipt} from '@/lib/project-contract';
+import {ProjectReadinessSummary} from './project-readiness';
 import {ProjectPermissions} from './project-permissions';
 import {button} from './auth';
 
@@ -27,5 +28,5 @@ export function ProjectPanel({recordId}:{recordId:string}){
 export function ProjectDetail({projectId}:{projectId:string}){
  const {user}=useCoreAuth();const [revision,setRevision]=useState(0),[stored,setStored]=useState<{key:string;data:DirectProject}|null>(null),[failure,setFailure]=useState<{key:string;message:string}|null>(null);
  const key=JSON.stringify([user?.id,user?.organization_id,user?.roles,projectId,revision]);useEffect(()=>{let active=true;scopedRequest<DirectProject>(user?.organization_id,`/projects/${projectId}`).then(data=>{if(active)setStored({key,data});}).catch(problem=>{if(active)setFailure({key,message:problem.message});});return()=>{active=false;};},[key,projectId,user?.organization_id]);const data=stored?.key===key?stored.data:null;
- return <section aria-label="Project detail" className="space-y-4"><h1 className="text-3xl font-bold">Project</h1><button className="underline" onClick={()=>setRevision(revision+1)}>Reload project</button>{failure?.key===key?<p role="alert">{failure.message}</p>:!data?<p role="status">Loading project…</p>:<><ProjectSummary project={data}/>{data.staff&&<ProjectPermissions key={key} projectId={projectId}/>}<Link className="underline" href={`/dashboard/orders/${data.record_id}`}>Open original request and accepted quote</Link></>}</section>;
+ return <section aria-label="Project detail" className="space-y-4"><h1 className="text-3xl font-bold">Project</h1><button className="underline" onClick={()=>setRevision(revision+1)}>Reload project</button>{failure?.key===key?<p role="alert">{failure.message}</p>:!data?<p role="status">Loading project…</p>:<><ProjectSummary project={data}/>{data.staff&&<><ProjectReadinessSummary key={key} projectId={projectId}/><div id="project-permission-review"><ProjectPermissions key={key} projectId={projectId}/></div></>}<Link className="underline" href={`/dashboard/orders/${data.record_id}`}>Open original request and accepted quote</Link></>}</section>;
 }
