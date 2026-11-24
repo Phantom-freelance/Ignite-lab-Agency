@@ -8,7 +8,7 @@ import { button, field } from './auth';
 
 type Approval = { version: number; current: boolean; enabled: boolean; tenant_id: string; expires_at: string; daily_search_cap: number };
 type Opportunity = {
-  record_id: string; provider_job_id: string; title: string; captured_at: string; revision: number;
+  record_id: string; provider_job_id: string; title: string; captured_at: string; expires_at: string; revision: number;
   job: { type: string; currency: string | null; budget_min: string | null };
   evaluation: { decision: string; reason_codes: string[]; budget: { aud_minor_floor: string | null } | null };
 };
@@ -150,6 +150,15 @@ export function UpworkDiscovery() {
   }, [allowed, org, key, before]);
   const data = stored?.key===key?stored.value:undefined;
   const error = stored?.key===key?stored.error:undefined;
+  useEffect(() => {
+    if (!data?.items.length) return;
+    const firstExpiry = Math.min(...data.items.map(item => Date.parse(item.expires_at)));
+    if (!Number.isFinite(firstExpiry)) return;
+    const refresh = () => { if (Date.now() >= firstExpiry) setRevision(number => number + 1); };
+    const timeout = window.setTimeout(refresh, Math.max(0, firstExpiry - Date.now() + 100));
+    window.addEventListener('focus', refresh);
+    return () => { window.clearTimeout(timeout); window.removeEventListener('focus', refresh); };
+  }, [data]);
   const reload = ()=>{setBefore(undefined);setRevision(n=>n+1);};
   if(!allowed)return <p role="alert">Upwork discovery requires owner or VA access.</p>;
   return <section aria-label="Upwork discovery" className="space-y-4">
@@ -171,6 +180,7 @@ export function UpworkDiscovery() {
         <p>Original budget {item.job.budget_min&&item.job.currency?`${item.job.currency} ${item.job.budget_min}`:'requires review'}.
           {item.evaluation.budget?.aud_minor_floor!=null && ` AUD screening value in cents: ${item.evaluation.budget.aud_minor_floor}.`}</p>
         <ul>{item.evaluation.reason_codes.map(reason=><li key={reason}>{reasons[reason]??reason.replaceAll('_',' ')}</li>)}</ul>
+        <Link className="underline" href={`/dashboard/upwork/${item.record_id}`}>Prepare proposal</Link>
       </article>)}
       {before && <button className="mr-4 underline" onClick={reload}>First page</button>}
       {data.items.length===20 && <button className="underline" onClick={()=>setBefore(data.items.at(-1)?.record_id)}>Next page</button>}
