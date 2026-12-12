@@ -39,7 +39,15 @@ type Eligibility = {
   review_id?: string;
   review_version?: number;
   policy_version: number;
-  reservation: { id: string; connects: number; expires_at: string; status: 'held' | 'released' | 'expired' } | null;
+  submission_transport_available: boolean;
+  reservation: { id: string; connects: number; expires_at: string; status: 'held' | 'released' | 'expired' | 'attempted' } | null;
+  attempt: {
+    id: string;
+    reservation_id: string;
+    status: 'submitting' | 'submission_unknown' | 'submitted';
+    provider_proposal_id: string | null;
+    connects: number;
+  } | null;
 };
 type Command = (data: FormData) => Promise<unknown>;
 
@@ -58,6 +66,8 @@ const reasons: Record<string, string> = {
   connects_evidence_or_balance_insufficient: 'Required Connects differ from the estimate or the balance is insufficient.',
   daily_proposal_or_connects_cap_reached: 'The daily proposal or Connects cap has been reached.',
   opportunity_already_reserved: 'This opportunity already has an active hold.',
+  opportunity_submission_already_attempted: 'An attempt is recorded for this posting.',
+  unresolved_upwork_submission: 'An unresolved Upwork attempt is holding the agency’s submission budget.',
   bid_exceeds_source_budget: 'The bid exceeds the source budget.',
   delivery_below_employee_floor: 'The delivery estimate falls below the employee’s rate floor.',
   margin_below_owner_minimum: 'The estimated margin falls below the owner’s floor.',
@@ -146,6 +156,7 @@ function ProposalWorkspace({ record, organization }: { record: string; organizat
   const assessment = pricing.latest_assessment;
   const currency = pricing.original_budget?.currency;
   const reservation = eligibility.reservation;
+  const attempt = eligibility.attempt;
   const canReserve = !eligibility.reasons.length && eligibility.review_id && eligibility.price_id;
   const hasFixedBudget = Boolean(currency && pricing.original_budget?.type === 'fixed_price' && pricing.original_budget.budget_min);
 
@@ -260,7 +271,21 @@ function ProposalWorkspace({ record, organization }: { record: string; organizat
       {pricing.can_configure && reservation?.status === 'held' &&
         <CommandForm name="Release proposal reservation" submit="Release reservation" saved={reload}
           onSubmit={() => save(path + '/reservations/' + reservation.id + '/release', {})}>{null}</CommandForm>}
-      <p>Holds are local. Proposal submission is unavailable.</p>
+      {attempt?.status === 'submitting' && <p role="status">Submission underway. Refresh to check the result.</p>}
+      {attempt?.status === 'submission_unknown' && <p role="status">Submission unconfirmed. The {attempt.connects} Connects hold is protected while the provider result is checked.</p>}
+      {attempt?.status === 'submitted' && <p role="status">Submitted to Upwork · Proposal {attempt.provider_proposal_id}</p>}
+      {eligibility.submission_transport_available && !attempt && reservation?.status === 'held' &&
+        !eligibility.reasons.includes('unresolved_upwork_submission') &&
+        <CommandForm name="Submit Upwork proposal" submit="Submit reviewed proposal" saved={reload}
+          onSubmit={() => save(path + '/reservations/' + reservation.id + '/submit', {})}>
+          <p>This action requests one Upwork submission using the reviewed draft and {reservation.connects} Connects.</p>
+        </CommandForm>}
+      {eligibility.submission_transport_available && attempt?.status === 'submission_unknown' &&
+        <CommandForm name="Check Upwork submission" submit="Check provider receipt" saved={reload}
+          onSubmit={() => save(path + '/reservations/' + attempt.reservation_id + '/reconcile', {})}>
+          {null}
+        </CommandForm>}
+      {pricing.can_configure && !eligibility.submission_transport_available && <p>Upwork submission transport is unavailable.</p>}
     </section>
   </div>;
 }
