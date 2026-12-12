@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { useCoreAuth } from '@/context/core-auth';
 import { jsonCommand, scopedRequest } from '@/lib/core-http';
 import { button, field } from './auth';
+import { UpworkReplies } from './upwork-replies';
 
 type Assessment = {
   id: string;
@@ -273,7 +274,10 @@ function ProposalWorkspace({ record, organization }: { record: string; organizat
           onSubmit={() => save(path + '/reservations/' + reservation.id + '/release', {})}>{null}</CommandForm>}
       {attempt?.status === 'submitting' && <p role="status">Submission underway. Refresh to check the result.</p>}
       {attempt?.status === 'submission_unknown' && <p role="status">Submission unconfirmed. The {attempt.connects} Connects hold is protected while the provider result is checked.</p>}
-      {attempt?.status === 'submitted' && <p role="status">Submitted to Upwork · Proposal {attempt.provider_proposal_id}</p>}
+      {attempt?.status === 'submitted' && <>
+        <p role="status">Submitted to Upwork · Proposal {attempt.provider_proposal_id}</p>
+        <UpworkReplies key={`${organization}/${record}`} organization={organization} record={record} />
+      </>}
       {eligibility.submission_transport_available && !attempt && reservation?.status === 'held' &&
         !eligibility.reasons.includes('unresolved_upwork_submission') &&
         <CommandForm name="Submit Upwork proposal" submit="Submit reviewed proposal" saved={reload}
