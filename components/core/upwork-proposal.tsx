@@ -6,6 +6,7 @@ import { useCoreAuth } from '@/context/core-auth';
 import { jsonCommand, scopedRequest } from '@/lib/core-http';
 import { button, field } from './auth';
 import { UpworkReplies } from './upwork-replies';
+import { UpworkContractProject } from './upwork-contract-project';
 
 type Assessment = {
   id: string;
@@ -277,6 +278,7 @@ function ProposalWorkspace({ record, organization }: { record: string; organizat
       {attempt?.status === 'submitted' && <>
         <p role="status">Submitted to Upwork · Proposal {attempt.provider_proposal_id}</p>
         <UpworkReplies key={`${organization}/${record}`} organization={organization} record={record} />
+        <UpworkContractProject key={`contract/${organization}/${record}`} organization={organization} record={record} />
       </>}
       {eligibility.submission_transport_available && !attempt && reservation?.status === 'held' &&
         !eligibility.reasons.includes('unresolved_upwork_submission') &&
