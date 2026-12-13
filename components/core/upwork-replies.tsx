@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { jsonCommand, scopedRequest } from '@/lib/core-http';
 import { button } from './auth';
+import { UpworkManualReply } from './upwork-manual-reply';
 
 type Reply = { sequence: number; sent_at: string; body: string | null; content_expires_at: string | null; acknowledged_at: string | null };
 type Inbox = { control: 'human_control'; assigned_va: string | null; messages: Reply[] };
@@ -88,6 +89,7 @@ export function UpworkReplies({ organization, record }: { organization: string; 
         setBefore(inbox.messages[inbox.messages.length - 1].sequence);
         setInbox(null);
       }}>Earlier replies</button>}
+      <UpworkManualReply key={refresh} organization={organization} record={record} />
     </>}
   </section>;
 }
