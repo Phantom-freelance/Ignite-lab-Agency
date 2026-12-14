@@ -5,6 +5,7 @@ import { useCoreAuth } from '@/context/core-auth';
 import { jsonCommand, scopedRequest, type Page } from '@/lib/core-http';
 import { button, field } from './auth';
 import { UpworkPayout } from './upwork-payout';
+import { UpworkMilestoneCases } from './upwork-milestone-cases';
 
 type Project = { id: string; contract_reference: string; currency: string };
 type Report = { evidence_reference: string; observed_at: string; currency: string; payment_status: 'pending' | 'paid' | 'released';
@@ -16,6 +17,7 @@ type Settlement = { verification_available: boolean; currency: string; settlemen
 function MilestoneSettlement({ organization, project }: { organization: string; project: string }) {
   const path = `/finance/upwork-milestones/${project}`;
   const [data, setData] = useState<Settlement | null>(null);
+  const [caseRevision, setCaseRevision] = useState(0);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -63,7 +65,8 @@ function MilestoneSettlement({ organization, project }: { organization: string; 
       <label className="block">Upwork settlement evidence reference<input name="evidence_reference" className={field} required maxLength={120} /></label>
       <button className={button} disabled={busy}>Verify Upwork settlement</button>
     </form> : funding && <p>Awaiting approved Upwork settlement access.</p>}
-    <UpworkPayout organization={organization} project={project} settlement={report?.evidence_reference} />
+    <UpworkMilestoneCases organization={organization} project={project} changed={() => setCaseRevision(value => value + 1)} />
+    <UpworkPayout key={caseRevision} organization={organization} project={project} settlement={report?.evidence_reference} />
   </div>;
 }
 
