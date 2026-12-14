@@ -3,16 +3,18 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { jsonCommand, scopedRequest } from '@/lib/core-http';
 import { button, field } from './auth';
+import { AssignmentWorkspace } from './assignments';
+import { DeliveryWorkspace } from './delivery';
 
 type Project = { id: string; contract_reference: string; currency: string; amount_minor: string; accepted_at: string;
-  task: { id: string; title: string; status: 'blocked_funding' } };
+  task: { id: string; title: string; status: 'blocked_funding' | 'authorized' } };
 type ContractWorkspace = { project: Project | null; verification_available: boolean };
 type FundingWorkspace = { verification_available: boolean; funding: null | {
   milestone_reference: string; currency: string; required_minor: string; funded_minor: string; observed_at: string;
   decision: 'inactive' | 'fully_funded' | 'insufficient';
 } };
 
-function MilestoneFunding({ organization, path }: { organization: string; path: string }) {
+function MilestoneFunding({ organization, path, onVerified }: { organization: string; path: string; onVerified: () => void }) {
   const [workspace, setWorkspace] = useState<FundingWorkspace | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -35,6 +37,7 @@ function MilestoneFunding({ organization, path }: { organization: string; path: 
     try {
       setWorkspace(await scopedRequest<FundingWorkspace>(organization, path,
         jsonCommand('POST', { milestone_reference: reference })));
+      onVerified();
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'Could not verify milestone funding.');
     } finally {
@@ -62,6 +65,8 @@ function MilestoneFunding({ organization, path }: { organization: string; path: 
 export function UpworkContractProject({ organization, record }: { organization: string; record: string }) {
   const path = `/upwork/proposals/${record}/contract-project`;
   const [workspace, setWorkspace] = useState<ContractWorkspace | null>(null);
+  const [deliveryRevision, setDeliveryRevision] = useState(0);
+  const refreshDelivery = () => setDeliveryRevision(value => value + 1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -102,8 +107,10 @@ export function UpworkContractProject({ organization, record }: { organization: 
         <div><dt>Contract amount</dt><dd>{project.currency} {project.amount_minor} minor units</dd></div>
         <div><dt>Payment route</dt><dd>Upwork</dd></div>
       </dl>
-      <p>{project.task.title} · Blocked pending delivery authorization</p>
-      <MilestoneFunding organization={organization} path={`${path}/funding`} />
+      <p>{project.task.title}</p>
+      <MilestoneFunding organization={organization} path={`${path}/funding`} onVerified={refreshDelivery} />
+      <AssignmentWorkspace projectId={project.id} upworkRecord={record} onChange={refreshDelivery} />
+      <DeliveryWorkspace key={deliveryRevision} projectId={project.id} />
     </> : workspace?.verification_available ? <form aria-label="Verify Upwork contract" className="space-y-2" onSubmit={convert}>
       <label className="block">Upwork contract reference<input name="contract_reference" className={field} maxLength={120} required /></label>
       <button className={button} disabled={busy}>Verify contract and create project</button>

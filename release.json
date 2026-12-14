@@ -6,7 +6,7 @@
   "api_contract": "workload-ordering-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0048_upwork_milestone_funding.sql",
+  "schema_release": "0049_upwork_delivery_authorization.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
