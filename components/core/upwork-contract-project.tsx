@@ -110,7 +110,7 @@ export function UpworkContractProject({ organization, record }: { organization: 
       <p>{project.task.title}</p>
       <MilestoneFunding organization={organization} path={`${path}/funding`} onVerified={refreshDelivery} />
       <AssignmentWorkspace projectId={project.id} upworkRecord={record} onChange={refreshDelivery} />
-      <DeliveryWorkspace key={deliveryRevision} projectId={project.id} />
+      <DeliveryWorkspace key={deliveryRevision} projectId={project.id} upworkRecord={record} />
     </> : workspace?.verification_available ? <form aria-label="Verify Upwork contract" className="space-y-2" onSubmit={convert}>
       <label className="block">Upwork contract reference<input name="contract_reference" className={field} maxLength={120} required /></label>
       <button className={button} disabled={busy}>Verify contract and create project</button>
