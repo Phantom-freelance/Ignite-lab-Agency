@@ -6,7 +6,7 @@
   "api_contract": "workload-ordering-v1",
   "automation_enabled": false,
   "production_approved": false,
-  "schema_release": "0057_gmail_mailbox_intake.sql",
+  "schema_release": "0058_gmail_mailbox_recovery.sql",
   "baseline_commit": "a67c45f91515ccdc2f5f40bb8520390c659d3c87",
   "external_notifications_enabled": false
 }
