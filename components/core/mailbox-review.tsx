@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { scopedRequest, type Page } from '@/lib/core-http';
 import { button } from './auth';
+import { MailboxRetention } from './mailbox-retention';
 
 type Notice = {
   account_id: string;
@@ -43,6 +44,8 @@ export function MailboxReview({ organization }: { organization: string }) {
     <button className={button} onClick={() => setRevision(value => value + 1)}>Refresh mailbox notices</button>
     {!data ? <p role="status">Loading mailbox notices…</p> : <>
       <p role="status">{data.total ? `${data.total} captured mailbox notices` : 'No mailbox notices captured'}</p>
+      {[...new Set(data.items.map(item => item.account_id))].map(account =>
+        <MailboxRetention key={account} organization={organization} account={account} />)}
       {data.items.map(notice => <article className="space-y-1 rounded border p-3" key={`${notice.account_id}:${notice.message_reference}`}>
         <h3 className="font-semibold">{labels[notice.state]}</h3>
         <p>Captured <time dateTime={notice.captured_at}>{new Date(notice.captured_at).toLocaleString()}</time></p>
