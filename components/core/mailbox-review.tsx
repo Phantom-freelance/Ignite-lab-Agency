@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { scopedRequest, type Page } from '@/lib/core-http';
 import { button } from './auth';
 import { MailboxRetention } from './mailbox-retention';
+import { MailboxDisposition } from './mailbox-disposition';
 
 type Notice = {
   account_id: string;
@@ -51,6 +52,7 @@ export function MailboxReview({ organization }: { organization: string }) {
         <p>Captured <time dateTime={notice.captured_at}>{new Date(notice.captured_at).toLocaleString()}</time></p>
         <p className="break-all text-sm">Message {notice.message_reference} · Thread {notice.thread_reference}</p>
         {notice.headers.map((header, index) => <p className="break-all" key={`${header.name}:${index}`}>{header.name} {header.value}</p>)}
+        <MailboxDisposition organization={organization} account={notice.account_id} message={notice.message_reference} />
       </article>)}
       {data.total > 20 && <div className="flex flex-wrap items-center gap-3">
         <button className={button} disabled={page===1} onClick={() => setPage(page-1)}>Previous mailbox notices</button>
