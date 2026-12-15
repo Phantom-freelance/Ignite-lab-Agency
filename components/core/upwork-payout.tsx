@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { jsonCommand, scopedRequest } from '@/lib/core-http';
 import { button, field } from './auth';
+import { UpworkPayoutReview } from './upwork-payout-review';
 
 type Payout = {
   eligible: boolean; amount_minor: string | null; currency: string | null; freelancer_name: string | null;
@@ -49,6 +50,7 @@ export function UpworkPayout({ organization, project, settlement }: { organizati
     <button className="underline" onClick={() => { setError(''); setRefresh(value => value + 1); }}>Refresh payout evidence</button>
     {error && <p role="alert">{error}</p>}
     {payout?.amount_minor && <p>{payout.freelancer_name} · Accepted fee {payout.currency} {payout.amount_minor} minor units</p>}
+    {payout?.authorization && <UpworkPayoutReview key={`${organization}:${project}`} organization={organization} project={project} confirmed={Boolean(payout.transfer)} />}
     {payout?.transfer ? <p role="status">Transfer confirmed · {payout.transfer.transfer_reference}</p> : payout && <>
       {payout.authorization && <>
         <p role="status">Fee authorized · Transfer confirmation pending</p>
