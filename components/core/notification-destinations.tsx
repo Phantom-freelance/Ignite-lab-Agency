@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CoreError, jsonCommand, scopedRequest } from '@/lib/core-http';
 import { button, field } from './auth';
+import { NotificationFallbackTiming } from './notification-fallback-timing';
 
 type Destination = {
   profile_id: string;
@@ -13,6 +14,7 @@ type Destination = {
   enabled: boolean;
   slack_recipient: string | null;
   fallback_email: string | null;
+  fallback_after_seconds: number | null;
 };
 
 const path = '/notifications/destinations';
@@ -108,8 +110,12 @@ export function NotificationDestinations({ organization }: { organization: strin
       {failed === revision ? <p role="alert">Could not load notification destinations.</p> :
         items === null ? <p role="status">Loading notification destinations…</p> :
         items.length === 0 ? <p>No eligible staff destinations.</p> : items.map(destination =>
-          <DestinationForm key={`${revision}:${destination.profile_id}`} organization={organization} destination={destination}
-            reload={() => { setSaved(true); reload(); }} />)}
+          <div className="space-y-2" key={`${revision}:${destination.profile_id}`}>
+            <DestinationForm organization={organization} destination={destination} reload={() => { setSaved(true); reload(); }} />
+            {destination.eligible && destination.enabled && destination.fallback_email && destination.route_version &&
+              <NotificationFallbackTiming organization={organization} recipient={destination.profile_id} version={destination.route_version}
+                initialWait={destination.fallback_after_seconds} reload={() => { setSaved(true); reload(); }} />}
+          </div>)}
     </>}
   </section>;
 }
