@@ -44,12 +44,16 @@ export function MailboxRecovery({ organization }: { organization: string }) {
     {failed && <p role="alert">{failed}</p>}
     {!data ? !failed && <p role="status">Loading mailbox recovery…</p> : <>
       <p role="status">{data.total ? `${data.total} mailboxes awaiting recovery` : 'No mailboxes awaiting recovery'}</p>
-      {data.items.map(account => <article key={account.account_id} className="space-y-1 rounded border p-3">
-        <h3 className="font-semibold">{account.state === 'recovering' ? 'Recovery in progress' : 'History cursor expired'}</h3>
+      {data.items.map(account => {
+        const needsImapBinding = /^imap-[a-f0-9]{64}$/.test(account.label);
+        return <article key={account.account_id} className="space-y-1 rounded border p-3">
+        <h3 className="font-semibold">{needsImapBinding ? 'Hostinger mailbox needs a new binding' : account.state === 'recovering' ? 'Recovery in progress' : 'History cursor expired'}</h3>
         <p className="break-all">Mailbox {account.account_id} · Label {account.label}</p>
         {account.started_at && <time dateTime={account.started_at}>{new Date(account.started_at).toLocaleString()}</time>}
-        {account.state === 'needs_recovery' && <button className={button} disabled={busy} onClick={() => void begin(account)}>Authorize mailbox recovery</button>}
-      </article>)}
+        {needsImapBinding && <p>Ask the mailbox administrator to verify the folder and approve a new UID scope.</p>}
+        {!needsImapBinding && account.state === 'needs_recovery' && <button className={button} disabled={busy} onClick={() => void begin(account)}>Authorize mailbox recovery</button>}
+      </article>;
+      })}
       {data.total > 20 && <div className="flex flex-wrap items-center gap-3">
         <button className={button} disabled={page===1} onClick={() => setPage(page-1)}>Previous mailboxes</button>
         <span>Page {page}</span>
