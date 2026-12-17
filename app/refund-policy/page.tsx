@@ -10,12 +10,12 @@ export default function RefundPolicy() {
         <div className="space-y-10 text-zinc-300 leading-relaxed">
           <section>
             <h2 className="text-white text-xl font-bold mb-3">1. Overview</h2>
-            <p>At JOB-N-ME, we are committed to ensuring satisfaction for both clients and freelancers. This Refund Policy outlines the conditions under which refunds may be issued for services purchased through our platform.</p>
+            <p>At Novesix, we are committed to ensuring satisfaction for both clients and freelancers. This Refund Policy outlines the conditions under which refunds may be issued for services purchased through our platform.</p>
           </section>
 
           <section>
             <h2 className="text-white text-xl font-bold mb-3">2. Payment Route</h2>
-            <p>Marketplace payments follow the originating marketplace’s permitted route. Direct website payments require an agreed quote and a configured processor. Delivery, client payment settlement and freelancer payout are separate events. JOB-N-ME does not provide escrow.</p>
+            <p>Marketplace payments follow the originating marketplace’s permitted route. Direct website payments require an agreed quote and a configured processor. Delivery, client payment settlement and freelancer payout are separate events. Novesix does not provide escrow.</p>
           </section>
 
           <section>
@@ -46,7 +46,7 @@ export default function RefundPolicy() {
             <h2 className="text-white text-xl font-bold mb-3">5. How to Request a Refund</h2>
             <p>To request a refund, please follow these steps:</p>
             <ul className="list-disc list-inside mt-3 space-y-2 text-zinc-400">
-              <li>Contact our support team at <a href="mailto:support@JOB-N-ME.com" className="text-yellow-400 hover:underline">support@JOB-N-ME.com</a> within 14 days of the issue</li>
+              <li>Contact our support team at <a href="mailto:team@novesix.com" className="text-yellow-400 hover:underline">team@novesix.com</a> within 14 days of the issue</li>
               <li>Provide your order ID, project details, and reason for the refund request</li>
               <li>Our team will review the request within 3-5 business days</li>
               <li>If approved, refunds will be processed within 7-10 business days</li>
@@ -55,7 +55,7 @@ export default function RefundPolicy() {
 
           <section>
             <h2 className="text-white text-xl font-bold mb-3">6. Dispute Resolution</h2>
-            <p>If a dispute arises between a client and freelancer, JOB-N-ME offers mediation services. Both parties will be given the opportunity to present evidence. Our team will make a fair determination based on the project agreement, communications, and deliverables submitted.</p>
+            <p>If a dispute arises between a client and freelancer, Novesix offers mediation services. Both parties will be given the opportunity to present evidence. Our team will make a fair determination based on the project agreement, communications, and deliverables submitted.</p>
           </section>
 
           <section>
@@ -65,7 +65,7 @@ export default function RefundPolicy() {
 
           <section>
             <h2 className="text-white text-xl font-bold mb-3">8. Contact Us</h2>
-            <p>For any refund-related queries, contact us at <a href="mailto:support@JOB-N-ME.com" className="text-yellow-400 hover:underline">support@JOB-N-ME.com</a></p>
+            <p>For any refund-related queries, contact us at <a href="mailto:team@novesix.com" className="text-yellow-400 hover:underline">team@novesix.com</a></p>
           </section>
         </div>
 

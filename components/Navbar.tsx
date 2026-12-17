@@ -35,7 +35,7 @@ export default function Navbar() {
         
         <Link href="/">
           <h1 className="text-xl md:text-2xl font-black cursor-pointer tracking-tight">
-            JOB-<span className="text-yellow-400">N</span>-ME
+            Nove<span className="text-yellow-400">six</span>
           </h1>
         </Link>
 

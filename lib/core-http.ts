@@ -18,7 +18,7 @@ const messages: Record<string,string> = {
   employee_evidence_required: 'Approval needs an active employee with reviewed facts and current availability. Save a new draft using the current evidence first.',
   invalid_transition: 'This review decision is closed or already recorded. Save a new draft version to reopen review.',
   invalid_session: 'Your session has ended. Sign in again.', invalid_credentials_or_code: 'The credentials or verification code were not accepted.',
-  membership_required: 'This account has no active Jobnme membership. Ask the organization owner for an invitation.',
+  membership_required: 'This account has no active Novesix membership. Ask the organization owner for an invitation.',
   forbidden: 'Your account cannot perform this action.', mfa_required: 'Verify your authenticator before continuing.',
   organization_required: 'Choose your organization first.', last_owner: 'At least one active owner must remain.',
   organization_context_changed: 'Your organization changed in another tab. Reload and review before continuing.',

@@ -5,9 +5,9 @@ import { useState } from "react";
 export default function AdminSettings() {
   const [saved, setSaved] = useState(false);
   const [settings, setSettings] = useState({
-    siteName: "JOB-N-ME",
-    siteEmail: "hello@JOB-N-ME.com",
-    supportEmail: "support@JOB-N-ME.com",
+    siteName: "Novesix",
+    siteEmail: "team@novesix.com",
+    supportEmail: "team@novesix.com",
     phone: "+1 (555) 000-0000",
     address: "123 Agency St, San Francisco, CA",
     maintenanceMode: false,

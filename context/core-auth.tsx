@@ -37,7 +37,7 @@ export function CoreAuthProvider({ children, loginPath = '/login' }: { children:
   };
   const logout = async () => {
     const data=await coreRequest<{provider_revocation?:string}>('/auth/logout',jsonCommand('POST',{})); acceptSession(null);
-    setError(data.provider_revocation==='unconfirmed' ? 'Signed out of Jobnme. Provider sign-out could not be confirmed.' : '');
+    setError(data.provider_revocation==='unconfirmed' ? 'Signed out of Novesix. Provider sign-out could not be confirmed.' : '');
   };
   return <Context.Provider value={{user,loading,error,loginPath,login,logout,chooseOrganization,acceptSession,
     isAuthenticated: !!user?.organization_id && !user.mfa_required }}>{children}</Context.Provider>;

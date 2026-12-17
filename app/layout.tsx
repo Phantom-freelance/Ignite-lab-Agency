@@ -15,8 +15,9 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "JOB-N-ME — Freelance Marketplace",
-  description: "JOB-N-ME connects top freelancers with clients worldwide. Fast, flexible, coordinated by our team.",
+  metadataBase: new URL("https://novesix.com"),
+  title: "Novesix — Digital Services Agency",
+  description: "Novesix connects top freelancers with clients worldwide. Fast, flexible, coordinated by our team.",
 };
 
 export default function RootLayout({

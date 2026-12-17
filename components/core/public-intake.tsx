@@ -16,7 +16,7 @@ export function PublicIntake({kind='contact'}:{kind?:'contact'|'hire'|'partner'}
    setReceipt(result.receipt_id);setValues({name:'',email:'',phone:'',service:'',message:'',skills:'',availability:'',portfolio:'',website:''});setConsent(false);setKey(crypto.randomUUID());
   }catch(problem){setError(problem instanceof Error?problem.message:'Your submission could not be confirmed. Keep your details and try again.');}finally{setBusy(false);}
  };
- return <section className="mx-auto max-w-3xl px-6 py-16 text-white"><h1 className="text-4xl font-bold">{partner?'Apply as a delivery partner':kind==='hire'?'Tell us about your project':'Contact Jobnme'}</h1>
+ return <section className="mx-auto max-w-3xl px-6 py-16 text-white"><h1 className="text-4xl font-bold">{partner?'Apply as a delivery partner':kind==='hire'?'Tell us about your project':'Contact Novesix'}</h1>
   <p className="my-5 text-zinc-300">{partner?'Share your skills and availability for review. Applying does not create an account, job offer or approved partner status.':'Share your inquiry for our team to review. A quote, scope and payment arrangements follow a separate agreement.'}</p>
   <form onSubmit={submit} className="space-y-5"><fieldset disabled={busy} className="space-y-5">
    <label className="block">Your name<input className={input} value={values.name} onChange={(e)=>update('name',e.target.value)} autoComplete="name" required maxLength={200}/></label>
@@ -28,7 +28,7 @@ export function PublicIntake({kind='contact'}:{kind?:'contact'|'hire'|'partner'}
     <div><label htmlFor={serviceId}>Service</label><select id={serviceId} className={input} value={values.service} onChange={(e)=>update('service',e.target.value)} required><option value="">Choose a service</option>{['Web development','Mobile apps','Design','Branding','Marketing','Content','Other'].map((service)=><option key={service}>{service}</option>)}</select></div>}
    <label className="block">{partner?'About your experience':'Your inquiry'}<textarea className={input} rows={6} value={values.message} onChange={(e)=>update('message',e.target.value)} required maxLength={20000}/></label>
    <div className="hidden" aria-hidden="true"><label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={values.website} onChange={(e)=>update('website',e.target.value)}/></label></div>
-   <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" checked={consent} onChange={(e)=>setConsent(e.target.checked)} required/><span>I agree that Jobnme may store these details to review this {partner?'application':'inquiry'} and contact me about it. This does not subscribe me to marketing. <Link className="underline" href="/privacy">Privacy information</Link>.</span></label>
+   <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" checked={consent} onChange={(e)=>setConsent(e.target.checked)} required/><span>I agree that Novesix may store these details to review this {partner?'application':'inquiry'} and contact me about it. This does not subscribe me to marketing. <Link className="underline" href="/privacy">Privacy information</Link>.</span></label>
    <button className="rounded-full bg-yellow-400 px-8 py-4 font-bold text-black disabled:opacity-50" disabled={busy}>{busy?'Saving…':partner?'Send application':'Send inquiry'}</button>
   </fieldset></form>
   {error&&<p role="alert" className="mt-6 text-red-300">{error} Your entered details are retained. Retry unchanged details if the result was uncertain.</p>}
