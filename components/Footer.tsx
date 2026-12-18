@@ -1,4 +1,5 @@
 "use client"
+import Brand from "@/components/Brand"
 import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
@@ -25,9 +26,7 @@ const Footer = () => {
       >
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <motion.div variants={itemVariants}>
-            <h3 className="text-yellow-400 text-4xl font-black mb-6 tracking-tight">
-              Nove<span className="text-white">six</span>
-            </h3>
+            <Link href="/" aria-label="Novesix home" className="mb-6 inline-block"><Brand /></Link>
             <p className="text-zinc-400 text-sm leading-relaxed">
               Novesix — Uniting top freelancers with clients worldwide. Fast, flexible, coordinated by our team.
             </p>

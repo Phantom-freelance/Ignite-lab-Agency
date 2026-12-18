@@ -1,4 +1,5 @@
 "use client"
+import Brand from "@/components/Brand"
 import React, { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
 import Link from 'next/link';
@@ -33,11 +34,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex items-center justify-between px-6 text-white">
         
-        <Link href="/">
-          <h1 className="text-xl md:text-2xl font-black cursor-pointer tracking-tight">
-            Nove<span className="text-yellow-400">six</span>
-          </h1>
-        </Link>
+        <Link href="/" aria-label="Novesix home"><Brand /></Link>
 
         <nav className="hidden md:flex items-center gap-8 text-base font-medium">
           {navLinks.map((link) => {
